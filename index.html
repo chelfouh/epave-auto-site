@@ -2,70 +2,357 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Enlèvement d'épave gratuit</title>
+  <title>Enlèvement d'épave à Marseille | Intervention rapide</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Enlèvement d'épave à Marseille et alentours. Intervention rapide, rachat possible selon véhicule, prise en charge sérieuse et destruction dans un centre VHU agréé.">
+
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial;
       margin: 0;
-      background: #f5f5f5;
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
       color: #222;
+      line-height: 1.6;
     }
 
     .hero {
-      background: #111;
-      color: white;
-      padding: 60px 20px;
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      padding: 40px 20px;
+      color: white;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("depanneuse.jpg") center center / cover no-repeat;
+      filter: blur(6px);
+      transform: scale(1.08);
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: 32px;
+      margin: 0 0 14px;
+      font-size: 44px;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0 auto 24px;
+      font-size: 19px;
+      max-width: 720px;
+      color: #f1f1f1;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
     }
 
     .btn {
       display: inline-block;
-      margin-top: 20px;
-      padding: 15px 25px;
-      background: #16a34a;
-      color: white;
+      padding: 15px 24px;
+      border-radius: 10px;
       text-decoration: none;
-      border-radius: 8px;
       font-weight: bold;
+      transition: 0.2s ease;
     }
 
-    section {
+    .btn-primary {
+      background: #16a34a;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #14863f;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.14);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.22);
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 30px 18px 50px;
+    }
+
+    .section {
       background: white;
-      margin: 20px;
-      padding: 20px;
-      border-radius: 10px;
+      margin-bottom: 22px;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+
+    .section h2 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 28px;
+      color: #111827;
+    }
+
+    .section p {
+      margin: 0 0 10px;
+      color: #444;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: #f9fafb;
+      border: 1px solid #eceff3;
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: #111827;
+    }
+
+    .card p {
+      margin: 0;
+      color: #555;
+    }
+
+    .services-list,
+    .docs-list,
+    .reasons-list {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .services-list li,
+    .docs-list li,
+    .reasons-list li {
+      margin-bottom: 10px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: white;
+    }
+
+    .contact-box h2,
+    .contact-box p,
+    .contact-box a {
+      color: white;
+    }
+
+    .contact-info {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .contact-info strong {
+      color: #86efac;
+    }
+
+    .footer {
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+      padding: 10px 20px 40px;
+    }
+
+    @media (max-width: 900px) {
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .highlights,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid img {
+        height: auto;
+      }
     }
   </style>
 </head>
-
 <body>
 
-  <div class="hero">
-    <h1>🚗 Enlèvement d'épave gratuit</h1>
-    <p>Intervention rapide à Marseille et alentours</p>
-    <a class="btn" href="tel:+33600000000">📞 Appeler maintenant</a>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Intervention rapide • Marseille et alentours</div>
+      <h1>Enlèvement d’épave gratuit<br>et rachat possible selon véhicule</h1>
+      <p>
+        Prise en charge sérieuse de votre véhicule en panne, accidenté, hors d’usage ou non roulant.
+        Intervention à domicile, sur parking ou en garage avec accompagnement simple et professionnel.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="tel:+33618104480">📞 Appeler maintenant</a>
+        <a class="btn btn-secondary" href="mailto:epave13@gmail.com">✉️ Envoyer un email</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <section class="section">
+      <h2>Nos engagements</h2>
+      <div class="highlights">
+        <div class="card">
+          <h3>Intervention rapide</h3>
+          <p>Nous intervenons rapidement à Marseille et alentours pour l’enlèvement de votre véhicule.</p>
+        </div>
+
+        <div class="card">
+          <h3>Rachat possible</h3>
+          <p>Selon l’état, le modèle et la valeur du véhicule, un rachat peut être proposé.</p>
+        </div>
+
+        <div class="card">
+          <h3>Prise en charge sérieuse</h3>
+          <p>Service professionnel avec traitement du véhicule dans la filière adaptée.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Nos services</h2>
+      <ul class="services-list">
+        <li>Enlèvement d’épave à domicile, sur parking ou en garage</li>
+        <li>Prise en charge de véhicule accidenté, en panne ou hors d’usage</li>
+        <li>Rachat de voiture selon expertise et état du véhicule</li>
+        <li>Intervention sur véhicules non roulants</li>
+        <li>Orientation vers la destruction dans un centre VHU agréé</li>
+        <li>Accompagnement pour les démarches administratives</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Pourquoi nous choisir</h2>
+      <ul class="reasons-list">
+        <li>Entreprise sérieuse et réactive</li>
+        <li>Contact direct et réponse rapide</li>
+        <li>Intervention professionnelle sur différents lieux</li>
+        <li>Service clair, simple et efficace</li>
+        <li>Prise en charge conforme selon la situation du véhicule</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Destruction et formalités</h2>
+      <p>
+        Lorsque le véhicule est destiné à la destruction, la prise en charge peut être orientée vers un
+        centre VHU agréé, selon le dossier et la situation du véhicule.
+      </p>
+      <p>
+        Un certificat de destruction peut être remis après traitement, selon la procédure applicable.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Documents à prévoir</h2>
+      <ul class="docs-list">
+        <li>Carte grise du véhicule</li>
+        <li>Pièce d’identité du titulaire</li>
+        <li>Certificat de non-gage si demandé</li>
+        <li>Informations utiles sur l’état et l’emplacement du véhicule</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Nos interventions</h2>
+      <div class="gallery-grid">
+        <img src="depanneuse-garage.jpg" alt="Dépanneuse intervenant dans un garage">
+        <img src="depanneuse.jpg" alt="Dépanneuse sur autoroute avec véhicule accidenté">
+        <img src="depanneuse-centre-vhu.jpg" alt="Dépanneuse dans un centre de destruction VHU">
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Zone d’intervention</h2>
+      <p>Marseille, Aubagne, Aix-en-Provence et alentours.</p>
+    </section>
+
+    <section class="section contact-box">
+      <h2>Contact rapide</h2>
+      <p class="contact-info"><strong>Téléphone :</strong> 06 18 10 44 80</p>
+      <p class="contact-info"><strong>Email :</strong> epave13@gmail.com</p>
+      <p>Disponible 7j/7 • Réponse rapide • Demande d’enlèvement ou de rachat</p>
+
+      <div class="hero-buttons" style="justify-content:flex-start; margin-top:20px;">
+        <a class="btn btn-primary" href="tel:+33618104480">📞 Appeler</a>
+        <a class="btn btn-secondary" href="mailto:epave13@gmail.com">✉️ Email</a>
+      </div>
+    </section>
+
   </div>
 
-  <section>
-    <h2>✔️ Service rapide</h2>
-    <p>Nous enlevons votre véhicule hors d’usage rapidement et simplement.</p>
-  </section>
-
-  <section>
-    <h2>📍 Zone</h2>
-    <p>Marseille, Aubagne, Aix-en-Provence</p>
-  </section>
-
-  <section>
-    <h2>📞 Contact</h2>
-    <p>Téléphone : 06 00 00 00 00</p>
-    <p>Disponible 7j/7</p>
-  </section>
+  <div class="footer">
+    © Enlèvement épave Marseille – Service professionnel d’enlèvement et prise en charge de véhicule.
+  </div>
 
 </body>
 </html>
